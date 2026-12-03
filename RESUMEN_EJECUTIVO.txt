@@ -1,0 +1,215 @@
+﻿╔════════════════════════════════════════════════════════════════════════════╗
+║                     CORRECCIÓN DE ERRORES - RESUMEN EJECUTIVO             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+PROYECTO: bank-core-service (Java 21, Spring Boot 3.3.5, JPA, PostgreSQL)
+COMANDO: mvn clean test-compile
+RESULTADO: ✅ BUILD SUCCESS
+
+════════════════════════════════════════════════════════════════════════════
+ARCHIVOS CREADOS (5):
+════════════════════════════════════════════════════════════════════════════
+
+1. SaldoNoDisponibleException.java
+   Ubicación: src/main/java/com/bank/core/exception/
+   Descripción: Exception personalizada para manejar saldo insuficiente
+   Características:
+   • Extiende RuntimeException
+   • 3 constructores (vacío, con mensaje, con causa)
+   • Mensaje por defecto: "Saldo no disponible"
+
+2. Movimiento.java (Completado)
+   Ubicación: src/main/java/com/bank/core/domain/entity/
+   Descripción: Entidad JPA que mapea la tabla 'movimiento'
+   Características:
+   • 8 campos: id, fecha, tipoMovimiento, valor, saldo, numeroCuenta, 
+              idempotencyKey
+   • Anotaciones JPA: @Entity, @Table, @Column
+   • Campo idempotencyKey con unique=true (garantiza idempotencia)
+   • Getters y setters para todos los campos
+
+3. BankCoreServiceApplication.java
+   Ubicación: src/main/java/com/bank/core/
+   Descripción: Clase principal de la aplicación Spring Boot
+   Características:
+   • Anotación @SpringBootApplication
+   • Método main que inicia con SpringApplication.run()
+
+4. karate-tests/pom.xml
+   Ubicación: karate-tests/
+   Descripción: Configuración Maven para tests Karate DSL
+   Características:
+   • Dependencias: karate-junit5 1.4.1, junit-jupiter 5.9.3
+   • Java 21 compilación
+   • Maven Surefire para ejecución de tests
+
+5. KarateRunner.java
+   Ubicación: karate-tests/src/test/java/com/bank/
+   Descripción: Ejecutor de tests Karate DSL
+   Características:
+   • Anotación @Karate.Test
+   • Descubrimiento automático de archivos .feature
+
+════════════════════════════════════════════════════════════════════════════
+ARCHIVO MODIFICADO (1):
+════════════════════════════════════════════════════════════════════════════
+
+GlobalExceptionHandler.java
+Ubicación: src/main/java/com/bank/core/exception/
+Cambios:
+✓ Handler original para SaldoNoDisponibleException (HTTP 400)
+✓ + Handler para IllegalArgumentException (HTTP 400)
+✓ + Handler genérico para excepciones no controladas (HTTP 500)
+✓ Respuestas JSON con estructura uniforme:
+  {
+    "timestamp": "2026-12-03T17:35:00Z",
+    "status": 400,
+    "error": "Bad Request",
+    "message": "Descripción del error"
+  }
+
+════════════════════════════════════════════════════════════════════════════
+CONFIGURACIÓN KARATE TESTS:
+════════════════════════════════════════════════════════════════════════════
+
+database/datos_prueba.sql (NUEVO)
+• Persona de prueba: Juan Pérez (id: 1234567890)
+• Cliente: cliente-001
+• Cuenta: 478758, tipo AHORRO, saldo inicial 10000.00
+
+movimientos.feature (COPIADO)
+• 3 escenarios de prueba:
+  1. Registrar movimiento válido y validar idempotencia
+  2. Rechazar movimiento sin Idempotency-Key (HTTP 400)
+  3. Rechazar retiro sin saldo disponible (HTTP 400)
+
+════════════════════════════════════════════════════════════════════════════
+VALIDACIÓN DE COMPILACIÓN:
+════════════════════════════════════════════════════════════════════════════
+
+✅ 13 clases compiladas sin errores:
+   ✓ BankCoreServiceApplication.class
+   ✓ Cliente.class
+   ✓ ClienteRepository.class
+   ✓ Cuenta.class
+   ✓ CuentaRepository.class
+   ✓ GlobalExceptionHandler.class
+   ✓ Movimiento.class
+   ✓ MovimientoController.class
+   ✓ MovimientoRepository.class
+   ✓ MovimientoRequest.class
+   ✓ MovimientoService.class
+   ✓ Persona.class
+   ✓ SaldoNoDisponibleException.class
+
+Tiempo de compilación: ~12 segundos
+Exit code: 0 (SUCCESS)
+
+════════════════════════════════════════════════════════════════════════════
+REQUISITOS ESPECIFICADOS - CUMPLIMIENTO:
+════════════════════════════════════════════════════════════════════════════
+
+1. GlobalExceptionHandler.java - Corregir errores de sintaxis
+   STATUS: ✅ COMPLETADO
+   • Sintaxis de Map.of() verificada (correcta)
+   • Handlers adicionales para 400/500 implementados
+
+2. Crear SaldoNoDisponibleException en com.bank.core.exception
+   STATUS: ✅ COMPLETADO
+   • Ubicación correcta
+   • Implementación completa con 3 constructores
+
+3. Verificar entidades, repositorios, servicios y controladores
+   STATUS: ✅ COMPLETADO
+   • Movimiento.java completada
+   • Importes correctos (jakarta.persistence)
+   • Paquetes alineados
+   • Sin símbolos no encontrados
+
+4. Cabecera Idempotency-Key obligatoria
+   STATUS: ✅ COMPLETADO
+   • Validación en MovimientoController.java
+   • Retorna HTTP 400 si falta o está en blanco
+   • Mensaje: "La clave de idempotencia (Idempotency-Key) es obligatoria"
+
+5. Alineación con application.yml
+   STATUS: ✅ COMPLETADO
+   • Puerto 8080 configurado
+   • PostgreSQL en localhost:5432
+   • Database: bankdb
+
+6. Validación de saldo disponible
+   STATUS: ✅ COMPLETADO
+   • Implementada en MovimientoService.registrarMovimiento()
+   • Lanza SaldoNoDisponibleException si saldo < 0
+
+7. Manejo de excepciones 400/500
+   STATUS: ✅ COMPLETADO
+   • GlobalExceptionHandler implementado
+   • Respuestas JSON estructuradas
+
+════════════════════════════════════════════════════════════════════════════
+DOCUMENTACIÓN CREADA:
+════════════════════════════════════════════════════════════════════════════
+
+1. CAMBIOS_COMPILACION.md
+   • Detalles técnicos de cada cambio
+   • Validación de requisitos
+   • Notas importantes
+
+2. GUIA_EJECUCION_TESTS.md
+   • Instrucciones paso a paso
+   • Comandos curl para pruebas manuales
+   • Troubleshooting
+
+3. VERIFICACION_RAPIDA.md
+   • Checklist de verificación
+   • Estado de cada requisi to
+   • Próximos pasos
+
+4. QUICK_START.sh
+   • Script de referencia rápida
+   • Comandos listos para copiar/pegar
+
+════════════════════════════════════════════════════════════════════════════
+PRÓXIMOS PASOS PARA EJECUTAR TESTS KARATE:
+════════════════════════════════════════════════════════════════════════════
+
+1. Configurar PostgreSQL:
+   createdb -U postgres bankdb
+   psql -U postgres -d bankdb -f database/BaseDatos.sql
+   psql -U postgres -d bankdb -f database/datos_prueba.sql
+
+2. Ejecutar aplicación Spring Boot:
+   cd bank-core-service
+   mvn spring-boot:run
+
+3. En otra terminal, ejecutar tests:
+   cd karate-tests
+   mvn test
+
+════════════════════════════════════════════════════════════════════════════
+RESULTADOS ESPERADOS:
+════════════════════════════════════════════════════════════════════════════
+
+BUILD SUCCESS
+Tests run: 3, Failures: 0, Skipped: 0, Errors: 0
+
+✓ Escenario 1: Movimiento válido + idempotencia
+✓ Escenario 2: Rechazo sin Idempotency-Key (HTTP 400)
+✓ Escenario 3: Rechazo retiro sin saldo (HTTP 400)
+
+════════════════════════════════════════════════════════════════════════════
+INFORMACIÓN TÉCNICA:
+════════════════════════════════════════════════════════════════════════════
+
+Maven: 3.9.9
+Java: 21.0.13.1 (OpenJDK)
+Spring Boot: 3.3.5
+Jakarta EE: (not javax - compatible con Spring 3.x)
+Karate: 1.4.1
+JUnit: 5.9.3
+
+════════════════════════════════════════════════════════════════════════════
+✨ ESTADO FINAL: LISTO PARA COMPILAR Y EJECUTAR TESTS
+════════════════════════════════════════════════════════════════════════════

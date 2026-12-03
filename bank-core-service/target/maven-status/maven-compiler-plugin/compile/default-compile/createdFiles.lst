@@ -1,0 +1,13 @@
+com\bank\core\domain\entity\Cuenta.class
+com\bank\core\domain\entity\Movimiento.class
+com\bank\core\domain\dto\MovimientoRequest.class
+com\bank\core\repository\CuentaRepository.class
+com\bank\core\domain\entity\Cliente.class
+com\bank\core\exception\SaldoNoDisponibleException.class
+com\bank\core\controller\MovimientoController.class
+com\bank\core\BankCoreServiceApplication.class
+com\bank\core\exception\GlobalExceptionHandler.class
+com\bank\core\repository\MovimientoRepository.class
+com\bank\core\domain\entity\Persona.class
+com\bank\core\service\MovimientoService.class
+com\bank\core\repository\ClienteRepository.class
