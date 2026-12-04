@@ -1,4 +1,4 @@
-﻿-- Script inicial: database/BaseDatos.sql
+-- Script inicial: database/BaseDatos.sql
 -- Define las tablas base para Persona -> Cliente, Cuenta y Movimientos.
 
 CREATE TABLE IF NOT EXISTS persona (
@@ -27,10 +27,10 @@ CREATE TABLE IF NOT EXISTS cuenta (
     cliente_id VARCHAR(50) NOT NULL REFERENCES cliente(cliente_id)
 );
 
-CREATE TABLE IF NOT EXISTS movimientos (
+CREATE TABLE IF NOT EXISTS movimiento (
     id BIGSERIAL PRIMARY KEY,
     fecha TIMESTAMP NOT NULL,
-    tipo_movimiento VARCHAR(30) NOT NULL,
+    tipo_movimiento VARCHAR(50) NOT NULL,
     valor NUMERIC(15, 2) NOT NULL,
     saldo NUMERIC(15, 2) NOT NULL,
     idempotency_key VARCHAR(100) NOT NULL UNIQUE,
