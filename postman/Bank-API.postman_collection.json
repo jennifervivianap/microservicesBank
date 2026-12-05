@@ -1,0 +1,13 @@
+{
+  "info": {"name": "Bank API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080/api"}],
+  "item": [
+    {"name": "Crear cliente", "request": {"method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/clientes", "body": {"mode":"raw","raw":"{\n  \"nombre\": \"Jose Lema\",\n  \"genero\": \"M\",\n  \"edad\": 30,\n  \"identificacion\": \"0102030405\",\n  \"direccion\": \"Otavalo\",\n  \"telefono\": \"0999999999\",\n  \"clienteId\": \"CLI-001\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"}}},
+    {"name": "Crear cuenta", "request": {"method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/cuentas", "body": {"mode":"raw","raw":"{\n  \"numeroCuenta\": \"585545\",\n  \"tipoCuenta\": \"Corriente\",\n  \"saldoInicial\": 1000,\n  \"estado\": true,\n  \"clienteId\": \"CLI-001\"\n}"}}},
+    {"name": "Registrar movimiento", "request": {"method": "POST", "header": [{"key":"Content-Type","value":"application/json"},{"key":"Idempotency-Key","value":"mov-001"}], "url": "{{baseUrl}}/movimientos", "body": {"mode":"raw","raw":"{\n  \"numeroCuenta\": \"585545\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 100\n}"}}},
+    {"name": "Estado de cuenta", "request": {"method": "GET", "url": "{{baseUrl}}/reportes?clienteId=CLI-001&fecha=2026-01-01,2026-12-31"}},
+    {"name": "Listar clientes", "request": {"method": "GET", "url": "{{baseUrl}}/clientes"}},
+    {"name": "Listar cuentas", "request": {"method": "GET", "url": "{{baseUrl}}/cuentas"}},
+    {"name": "Listar movimientos", "request": {"method": "GET", "url": "{{baseUrl}}/movimientos"}}
+  ]
+}
